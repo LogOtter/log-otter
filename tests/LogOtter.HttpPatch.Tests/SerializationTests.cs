@@ -9,6 +9,11 @@ namespace LogOtter.HttpPatch.Tests;
 
 public class SerializationTests
 {
+    private static readonly JsonSerializerOptions JsonSerializerOptions = new JsonSerializerOptions
+    {
+        PropertyNameCaseInsensitive = true,
+    }.AddOptionallyPatchedOmission();
+
     [Theory]
     [InlineData(SerializationEngine.Newtonsoft)]
     [InlineData(SerializationEngine.SystemText)]
@@ -51,6 +56,7 @@ public class SerializationTests
 
     [Theory]
     [InlineData(SerializationEngine.Newtonsoft)]
+    [InlineData(SerializationEngine.SystemText)]
     public void RoundTripSerializeWhenIncludedInPatch(SerializationEngine engine)
     {
         var serialized = SerializeWith(engine, new TestRequest("hello world", new Address("Alpha Tower", "B1 1TT")));
@@ -67,6 +73,7 @@ public class SerializationTests
 
     [Theory]
     [InlineData(SerializationEngine.Newtonsoft)]
+    [InlineData(SerializationEngine.SystemText)]
     public void RoundTripSerializeWhenNotIncludedInPatch(SerializationEngine engine)
     {
         var serialized = SerializeWith(engine, new TestRequest());
@@ -84,7 +91,7 @@ public class SerializationTests
                 return JsonConvert.DeserializeObject<T>(toDeserialize) ?? throw new InvalidOperationException("Got null from deserialize call");
             case SerializationEngine.SystemText:
                 // Turning on case insensitivity as that is true in the defaults in asp.net APIs
-                return JsonSerializer.Deserialize<T>(toDeserialize, new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
+                return JsonSerializer.Deserialize<T>(toDeserialize, JsonSerializerOptions)
                     ?? throw new InvalidOperationException("Got null from deserialize call");
             default:
                 throw new ArgumentOutOfRangeException(nameof(engine), engine, null);
@@ -98,7 +105,7 @@ public class SerializationTests
             case SerializationEngine.Newtonsoft:
                 return JsonConvert.SerializeObject(toSerialize) ?? throw new InvalidOperationException("Got null from deserialize call");
             case SerializationEngine.SystemText:
-                return JsonSerializer.Serialize(toSerialize) ?? throw new InvalidOperationException("Got null from deserialize call");
+                return JsonSerializer.Serialize(toSerialize, JsonSerializerOptions) ?? throw new InvalidOperationException("Got null from deserialize call");
             default:
                 throw new ArgumentOutOfRangeException(nameof(engine), engine, null);
         }

@@ -8,6 +8,7 @@ using LogOtter.Azure.AppServices.RequestMiddleware;
 using LogOtter.CosmosDb;
 using LogOtter.CosmosDb.EventStore;
 using LogOtter.CosmosDb.EventStore.EventStreamApi;
+using LogOtter.HttpPatch;
 using Microsoft.Azure.Cosmos;
 
 var builder = WebApplication.CreateBuilder(args);
