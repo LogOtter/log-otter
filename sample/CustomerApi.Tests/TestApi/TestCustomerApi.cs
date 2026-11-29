@@ -79,18 +79,15 @@ public class TestCustomerApi : IDisposable
 
     private void ConfigureServices(IServiceCollection services)
     {
-        services.PostConfigure<JwtBearerOptions>(
-            JwtBearerDefaults.AuthenticationScheme,
-            options =>
+        services.PostConfigure<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme, options =>
+        {
+            options.TokenValidationParameters = new TokenValidationParameters
             {
-                options.TokenValidationParameters = new TokenValidationParameters
-                {
-                    SignatureValidator = (token, _) => new JsonWebToken(token),
-                    ValidateAudience = false,
-                    ValidateIssuer = false,
-                };
-            }
-        );
+                SignatureValidator = (token, _) => new JsonWebToken(token),
+                ValidateAudience = false,
+                ValidateIssuer = false,
+            };
+        });
 
         services.PostConfigure<PageOptions>(options =>
         {

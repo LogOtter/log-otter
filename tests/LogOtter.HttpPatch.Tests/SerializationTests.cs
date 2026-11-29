@@ -105,7 +105,8 @@ public class SerializationTests
             case SerializationEngine.Newtonsoft:
                 return JsonConvert.SerializeObject(toSerialize) ?? throw new InvalidOperationException("Got null from deserialize call");
             case SerializationEngine.SystemText:
-                return JsonSerializer.Serialize(toSerialize, JsonSerializerOptions) ?? throw new InvalidOperationException("Got null from deserialize call");
+                return JsonSerializer.Serialize(toSerialize, JsonSerializerOptions)
+                    ?? throw new InvalidOperationException("Got null from deserialize call");
             default:
                 throw new ArgumentOutOfRangeException(nameof(engine), engine, null);
         }

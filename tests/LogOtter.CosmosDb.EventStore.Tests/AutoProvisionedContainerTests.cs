@@ -77,9 +77,8 @@ public class AutoProvisionedContainerTests
             .WithAutoProvisioning()
             .AddContainer<Document>(DocumentContainerName, c => c.WithAutoProvisionSettings(partitionKeyPath: "/customKey"))
             .AddEventSourcing()
-            .AddEventSource<TestEvent>(
-                EventContainerName,
-                c => c.AddProjection<TestEventProjection>().WithSnapshot(SnapshotContainerName, _ => TestEventProjection.StaticPartitionKey)
+            .AddEventSource<TestEvent>(EventContainerName, c =>
+                c.AddProjection<TestEventProjection>().WithSnapshot(SnapshotContainerName, _ => TestEventProjection.StaticPartitionKey)
             );
 
         configureTestCosmosDb(builder.Services.AddTestCosmosDb());

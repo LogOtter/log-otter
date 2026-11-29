@@ -62,20 +62,13 @@ internal class ContainerData
     {
         var id = JsonHelpers.GetIdFromJson(json);
 
-        return await UpsertItem(
-            json,
-            partitionKey,
-            dataChangeMode,
-            requestOptions,
-            cancellationToken,
-            (partition) =>
+        return await UpsertItem(json, partitionKey, dataChangeMode, requestOptions, cancellationToken, (partition) =>
+        {
+            if (partition.ContainsKey(id))
             {
-                if (partition.ContainsKey(id))
-                {
-                    throw new ObjectAlreadyExistsException();
-                }
+                throw new ObjectAlreadyExistsException();
             }
-        );
+        });
     }
 
     public async Task<Response> UpsertItem(
@@ -163,20 +156,13 @@ internal class ContainerData
         CancellationToken cancellationToken
     )
     {
-        var response = await UpsertItem(
-            json,
-            partitionKey,
-            dataChangeMode,
-            requestOptions,
-            cancellationToken,
-            (partition) =>
+        var response = await UpsertItem(json, partitionKey, dataChangeMode, requestOptions, cancellationToken, (partition) =>
+        {
+            if (!partition.ContainsKey(id))
             {
-                if (!partition.ContainsKey(id))
-                {
-                    throw new NotFoundException();
-                }
+                throw new NotFoundException();
             }
-        );
+        });
 
         return response;
     }

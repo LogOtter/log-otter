@@ -145,9 +145,8 @@ public class CreateItemTests
                 }
             );
 
-        containerMock.QueueExceptionToBeThrown(
-            new CosmosException("Conflict, oh no!", HttpStatusCode.Conflict, 0, string.Empty, 0),
-            i => i.MethodName == "CreateItemStreamAsync"
+        containerMock.QueueExceptionToBeThrown(new CosmosException("Conflict, oh no!", HttpStatusCode.Conflict, 0, string.Empty, 0), i =>
+            i.MethodName == "CreateItemStreamAsync"
         );
 
         var response = await batch.ExecuteAsync(TestContext.Current.CancellationToken);

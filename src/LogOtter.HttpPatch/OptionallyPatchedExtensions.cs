@@ -4,9 +4,7 @@ public static class OptionallyPatchedExtensions
 {
     extension<TRequest>(OptionallyPatched<TRequest> optionallyPatched)
     {
-        public bool IsIncludedInPatchAndDifferentFrom(TRequest value,
-            IEqualityComparer<TRequest>? equalityComparer = null
-        )
+        public bool IsIncludedInPatchAndDifferentFrom(TRequest value, IEqualityComparer<TRequest>? equalityComparer = null)
         {
             if (!optionallyPatched.IsIncludedInPatch)
             {
@@ -18,7 +16,8 @@ public static class OptionallyPatchedExtensions
             return !comparer.Equals(optionallyPatched.Value, value);
         }
 
-        public bool IsIncludedInPatchAndDifferentFrom<TValue>(TValue value,
+        public bool IsIncludedInPatchAndDifferentFrom<TValue>(
+            TValue value,
             Func<TRequest, TValue> valueSelector,
             IEqualityComparer<TValue>? equalityComparer = null
         )
@@ -40,9 +39,7 @@ public static class OptionallyPatchedExtensions
             return optionallyPatched.IsIncludedInPatch ? optionallyPatched.Value! : defaultValue;
         }
 
-        public TValue GetValueIfIncludedOrDefault<TValue>(TValue defaultValue,
-            Func<TRequest, TValue> valueSelector
-        )
+        public TValue GetValueIfIncludedOrDefault<TValue>(TValue defaultValue, Func<TRequest, TValue> valueSelector)
         {
             return optionallyPatched.IsIncludedInPatch ? valueSelector(optionallyPatched.Value!) : defaultValue;
         }

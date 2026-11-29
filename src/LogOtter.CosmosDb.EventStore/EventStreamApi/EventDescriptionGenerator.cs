@@ -31,11 +31,9 @@ internal class EventDescriptionGenerator
     {
         var eventType = eventBody.GetType();
 
-        return _cache.GetOrAdd(
-            eventType,
-            type =>
-                type.GetMethods(BindingFlags.Instance | BindingFlags.Public)
-                    .SingleOrDefault(m => m.GetCustomAttribute<EventDescriptionAttribute>() != null)
+        return _cache.GetOrAdd(eventType, type =>
+            type.GetMethods(BindingFlags.Instance | BindingFlags.Public)
+                .SingleOrDefault(m => m.GetCustomAttribute<EventDescriptionAttribute>() != null)
         );
     }
 }

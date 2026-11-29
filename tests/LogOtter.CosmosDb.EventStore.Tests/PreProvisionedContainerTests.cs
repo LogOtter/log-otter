@@ -150,9 +150,8 @@ public class PreProvisionedContainerTests
             .Services.AddCosmosDb()
             .AddContainer<BaseDocument>(DocumentContainerName, c => c.WithSubTypeThatMustHaveDistinctPartition<SubDocument>())
             .AddEventSourcing()
-            .AddEventSource<TestEvent>(
-                EventContainerName,
-                c => c.AddProjection<TestEventProjection>().WithSnapshot(SnapshotContainerName, _ => TestEventProjection.StaticPartitionKey)
+            .AddEventSource<TestEvent>(EventContainerName, c =>
+                c.AddProjection<TestEventProjection>().WithSnapshot(SnapshotContainerName, _ => TestEventProjection.StaticPartitionKey)
             );
 
         configureTestCosmosDb(builder.Services.AddTestCosmosDb());

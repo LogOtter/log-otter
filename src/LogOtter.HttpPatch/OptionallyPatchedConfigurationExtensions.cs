@@ -11,22 +11,20 @@ public static class OptionallyPatchedConfigurationExtensions
         {
             var resolver = options.TypeInfoResolver ?? new DefaultJsonTypeInfoResolver();
 
-            options.TypeInfoResolver =
-                resolver.WithAddedModifier(typeInfo =>
+            options.TypeInfoResolver = resolver.WithAddedModifier(typeInfo =>
+            {
+                if (typeInfo.Kind != JsonTypeInfoKind.Object)
                 {
-                    if (typeInfo.Kind != JsonTypeInfoKind.Object)
-                    {
-                        return;
-                    }
+                    return;
+                }
 
-                    foreach (var property in typeInfo.Properties)
-                    {
-                        var existingRule = property.ShouldSerialize;
-                        property.ShouldSerialize = (parent, value) =>
-                            (existingRule?.Invoke(parent, value) ?? true) &&
-                            (value is not IOptionallyPatched patched || patched.IsIncludedInPatch);
-                    }
-                });
+                foreach (var property in typeInfo.Properties)
+                {
+                    var existingRule = property.ShouldSerialize;
+                    property.ShouldSerialize = (parent, value) =>
+                        (existingRule?.Invoke(parent, value) ?? true) && (value is not IOptionallyPatched patched || patched.IsIncludedInPatch);
+                }
+            });
 
             return options;
         }

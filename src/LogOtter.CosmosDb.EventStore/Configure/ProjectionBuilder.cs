@@ -24,8 +24,7 @@ public class ProjectionBuilder<TBaseEvent, TProjection>
         var specificHandlerType = typeof(SnapshotProjectionCatchupSubscription<,>).MakeGenericType(typeof(TBaseEvent), typeof(TProjection));
         var specificMetadata = typeof(CatchUpSubscriptionMetadata<>).MakeGenericType(specificHandlerType);
 
-        var projector =
-            Activator.CreateInstance(specificMetadata, containerName + "ProjectionSnapshotPersister")
+        var projector = Activator.CreateInstance(specificMetadata, containerName + "ProjectionSnapshotPersister")
             ?? throw new InvalidOperationException("Unable to create metadata for snapshot");
 
         _addCatchUpSubscription((ICatchUpSubscriptionMetadata)projector);
