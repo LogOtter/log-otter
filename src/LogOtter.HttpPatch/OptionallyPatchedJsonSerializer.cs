@@ -46,7 +46,14 @@ internal static class OptionallyPatchedJsonSerializer
     {
         public override void Write(Utf8JsonWriter writer, OptionallyPatched<T> value, JsonSerializerOptions options)
         {
-            throw new NotImplementedException();
+            if (value.IsIncludedInPatch)
+            {
+                System.Text.Json.JsonSerializer.Serialize(writer, value.Value, options);
+            }
+            else
+            {
+                writer.WriteNullValue();
+            }
         }
 
         public override OptionallyPatched<T> Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)

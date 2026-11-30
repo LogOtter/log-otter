@@ -41,9 +41,8 @@ public sealed class CosmosEnumTests(IntegrationTestsFixture testFixture) : IAsyn
             }
         );
 
-        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>(
-            "partition-et1",
-            q => q.Where(tm => tm.NullableEnum!.Value != null && tm.NullableEnum == TestEnum.Value1)
+        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>("partition-et1", q =>
+            q.Where(tm => tm.NullableEnum!.Value != null && tm.NullableEnum == TestEnum.Value1)
         );
 
         realResults.ShouldNotBeNull();
@@ -64,9 +63,8 @@ public sealed class CosmosEnumTests(IntegrationTestsFixture testFixture) : IAsyn
             }
         );
 
-        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>(
-            "partition-et2",
-            q => q.Where(tm => tm.OnlyChild != null && tm.OnlyChild.NullableEnum!.Value != null && tm.OnlyChild.NullableEnum == TestEnum.Value1)
+        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>("partition-et2", q =>
+            q.Where(tm => tm.OnlyChild != null && tm.OnlyChild.NullableEnum!.Value != null && tm.OnlyChild.NullableEnum == TestEnum.Value1)
         );
 
         realResults.ShouldNotBeNull();
@@ -88,9 +86,8 @@ public sealed class CosmosEnumTests(IntegrationTestsFixture testFixture) : IAsyn
             }
         );
 
-        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>(
-            "partition-et3",
-            q => q.Where(tm => null != tm.NullableEnum!.Value && TestEnum.Value1 == tm.NullableEnum)
+        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>("partition-et3", q =>
+            q.Where(tm => null != tm.NullableEnum!.Value && TestEnum.Value1 == tm.NullableEnum)
         );
 
         realResults.ShouldNotBeNull();
@@ -112,9 +109,8 @@ public sealed class CosmosEnumTests(IntegrationTestsFixture testFixture) : IAsyn
             }
         );
 
-        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>(
-            "partition-et4",
-            q => q.Where(tm => tm.NullableEnum!.Value == null)
+        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>("partition-et4", q =>
+            q.Where(tm => tm.NullableEnum!.Value == null)
         );
 
         realResults.ShouldNotBeNull();
@@ -136,9 +132,8 @@ public sealed class CosmosEnumTests(IntegrationTestsFixture testFixture) : IAsyn
             }
         );
 
-        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>(
-            "partition-et5",
-            q => q.Where(tm => tm.OnlyChild!.NullableEnum!.Value == null)
+        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>("partition-et5", q =>
+            q.Where(tm => tm.OnlyChild!.NullableEnum!.Value == null)
         );
 
         realResults.ShouldNotBeNull();
@@ -160,9 +155,8 @@ public sealed class CosmosEnumTests(IntegrationTestsFixture testFixture) : IAsyn
             }
         );
 
-        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>(
-            "partition-et6",
-            q => q.Where(tm => tm.OnlyChild!.NullableEnum!.Value != null)
+        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>("partition-et6", q =>
+            q.Where(tm => tm.OnlyChild!.NullableEnum!.Value != null)
         );
 
         realResults.ShouldNotBeNull();
@@ -184,9 +178,8 @@ public sealed class CosmosEnumTests(IntegrationTestsFixture testFixture) : IAsyn
             }
         );
 
-        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>(
-            "partition-et7",
-            q => q.Where(tm => null == tm.NullableEnum!.Value)
+        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>("partition-et7", q =>
+            q.Where(tm => null == tm.NullableEnum!.Value)
         );
 
         realResults.ShouldNotBeNull();
@@ -208,9 +201,8 @@ public sealed class CosmosEnumTests(IntegrationTestsFixture testFixture) : IAsyn
             }
         );
 
-        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>(
-            "partition-et8",
-            q => q.Where(tm => tm.NullableEnumNotString!.Value != null && tm.NullableEnumNotString == TestEnum.Value1)
+        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>("partition-et8", q =>
+            q.Where(tm => tm.NullableEnumNotString!.Value != null && tm.NullableEnumNotString == TestEnum.Value1)
         );
 
         realResults.ShouldNotBeNull();
@@ -232,9 +224,8 @@ public sealed class CosmosEnumTests(IntegrationTestsFixture testFixture) : IAsyn
             }
         );
 
-        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>(
-            "partition-et9",
-            q => q.Where(tm => tm.NullableEnumNotString!.Value == null)
+        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>("partition-et9", q =>
+            q.Where(tm => tm.NullableEnumNotString!.Value == null)
         );
 
         realResults.ShouldNotBeNull();

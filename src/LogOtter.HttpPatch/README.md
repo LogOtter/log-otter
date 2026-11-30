@@ -71,3 +71,7 @@ public enum ResourceState
 ```
 
 They will work as normal on nested properties, just not the top level `OptionallyPatched<T>` item
+
+If you need to serialize an `OptionallyPatched<T>` to json and you are using `System.Text.Json`, you can use the `SerializationSettings.AddOptionallyPatchedOmission()` extension method to add the converter to your serialization settings
+
+> ⚠️ Without the above call to `AddOptionallyPatchedOmission()`, the `OptionallyPatched<T>` when not included in the patch will serialize to `null` instead of being omitted from the json.

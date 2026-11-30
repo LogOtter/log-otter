@@ -14,9 +14,8 @@ public class ContainerRegistrationTests
             .AddEventSourcing();
 
         var exception = Should.Throw<InvalidOperationException>(() =>
-            builder.AddEventSource<TestEvent>(
-                "TestEventStreams",
-                c => c.AddProjection<TestEventProjection>().WithSnapshot("TestEventSnapshots", _ => TestEventProjection.StaticPartitionKey)
+            builder.AddEventSource<TestEvent>("TestEventStreams", c =>
+                c.AddProjection<TestEventProjection>().WithSnapshot("TestEventSnapshots", _ => TestEventProjection.StaticPartitionKey)
             )
         );
 

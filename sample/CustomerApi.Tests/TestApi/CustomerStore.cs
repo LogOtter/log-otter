@@ -125,9 +125,8 @@ public class CustomerStore(
     public void GivenCreatingACustomerWillConflict()
     {
         var containerMock = customerEventContainer.Container as ContainerMock;
-        containerMock!.QueueExceptionToBeThrown(
-            new CosmosException("Conflict, oh no!", HttpStatusCode.Conflict, 0, string.Empty, 0),
-            i => i.MethodName == "CreateItemStreamAsync"
+        containerMock!.QueueExceptionToBeThrown(new CosmosException("Conflict, oh no!", HttpStatusCode.Conflict, 0, string.Empty, 0), i =>
+            i.MethodName == "CreateItemStreamAsync"
         );
     }
 }

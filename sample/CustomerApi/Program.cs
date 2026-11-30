@@ -37,48 +37,36 @@ services
     .AddCosmosDb()
     .WithAutoProvisioning(databaseThroughput: 1000)
     .AddContainer<SearchableInterest>("SearchableInterest")
-    .AddContainer<EmailAddressReservation>(
-        "EmailAddressReservations",
-        c =>
-        {
-            c.WithChangeFeedProcessor<TestEmailAddressReservationChangeFeedProcessor>("TestEmailAddressReservationChangeFeedProcessor");
-        }
-    )
-    .AddContainer<CustomerInterest>(
-        "LookupItems",
-        c =>
-        {
-            c.WithSubTypeThatMustHaveDistinctPartition<Movie>()
-                .WithSubTypeThatMustHaveDistinctPartition<Song>()
-                .WithChangeFeedProcessor<SearchableInterestsProcessor>("SearchableInterestChangeFeedProcessor");
-        }
-    )
+    .AddContainer<EmailAddressReservation>("EmailAddressReservations", c =>
+    {
+        c.WithChangeFeedProcessor<TestEmailAddressReservationChangeFeedProcessor>("TestEmailAddressReservationChangeFeedProcessor");
+    })
+    .AddContainer<CustomerInterest>("LookupItems", c =>
+    {
+        c.WithSubTypeThatMustHaveDistinctPartition<Movie>()
+            .WithSubTypeThatMustHaveDistinctPartition<Song>()
+            .WithChangeFeedProcessor<SearchableInterestsProcessor>("SearchableInterestChangeFeedProcessor");
+    })
     .AddEventSourcing(options => options.AutoEscapeIds = true)
-    .AddEventSource<CustomerEvent>(
-        "CustomerEvents",
-        c =>
-        {
-            c.AddProjection<CustomerReadModel>()
-                .WithSnapshot("Customers", _ => CustomerReadModel.StaticPartitionKey)
-                .WithAutoProvisionSettings(
-                    indexingPolicy: new IndexingPolicy().WithCompositeIndex(
-                        new() { Path = "/LastName", Order = CompositePathSortOrder.Ascending },
-                        new() { Path = "/FirstName", Order = CompositePathSortOrder.Ascending }
-                    )
-                );
+    .AddEventSource<CustomerEvent>("CustomerEvents", c =>
+    {
+        c.AddProjection<CustomerReadModel>()
+            .WithSnapshot("Customers", _ => CustomerReadModel.StaticPartitionKey)
+            .WithAutoProvisionSettings(
+                indexingPolicy: new IndexingPolicy().WithCompositeIndex(
+                    new() { Path = "/LastName", Order = CompositePathSortOrder.Ascending },
+                    new() { Path = "/FirstName", Order = CompositePathSortOrder.Ascending }
+                )
+            );
 
-            c.AddCatchupSubscription<TestCustomerEventCatchupSubscription>("TestCustomerEventCatchupSubscription");
-        }
-    )
-    .AddEventSource<MovieEvent>(
-        "MovieEvents",
-        c =>
-        {
-            c.AddProjection<MovieReadModel>().WithSnapshot("Movies", _ => MovieReadModel.StaticPartitionKey);
+        c.AddCatchupSubscription<TestCustomerEventCatchupSubscription>("TestCustomerEventCatchupSubscription");
+    })
+    .AddEventSource<MovieEvent>("MovieEvents", c =>
+    {
+        c.AddProjection<MovieReadModel>().WithSnapshot("Movies", _ => MovieReadModel.StaticPartitionKey);
 
-            c.SpecifyEnabledFunc(_ => Task.FromResult(false));
-        }
-    );
+        c.SpecifyEnabledFunc(_ => Task.FromResult(false));
+    });
 
 services.AddHealthChecks().AddCheck<ResolveAllControllersHealthCheck>("Resolve All Controllers");
 

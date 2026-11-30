@@ -42,9 +42,8 @@ public class HybridRepositoryTests
             .AddCosmosDb()
             .WithAutoProvisioning()
             .AddEventSourcing()
-            .AddEventSource<TestEvent>(
-                "TestEventStreams",
-                c => c.AddProjection<TestEventProjection>().WithSnapshot("TestEventSnapshots", _ => TestEventProjection.StaticPartitionKey)
+            .AddEventSource<TestEvent>("TestEventStreams", c =>
+                c.AddProjection<TestEventProjection>().WithSnapshot("TestEventSnapshots", _ => TestEventProjection.StaticPartitionKey)
             );
 
         services.AddTestCosmosDb();

@@ -38,9 +38,8 @@ public sealed class CosmosQueryEquivalencyTests(IntegrationTestsFixture testFixt
             }
         );
 
-        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>(
-            "partition",
-            q => q.Where(tm => tm.Name == "Bob Bobertson")
+        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>("partition", q =>
+            q.Where(tm => tm.Name == "Bob Bobertson")
         );
 
         realResults.ShouldNotBeNull();
@@ -152,9 +151,8 @@ public sealed class CosmosQueryEquivalencyTests(IntegrationTestsFixture testFixt
 
         // See issue: https://github.com/Azure/azure-cosmos-dotnet-v3/issues/5518
         IReadOnlyCollection<string> stringifiedEnums = [TestEnum.Value2.ToString()];
-        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>(
-            "partition",
-            q => q.Where(tm => stringifiedEnums.Contains(tm.EnumValue.ToString()))
+        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>("partition", q =>
+            q.Where(tm => stringifiedEnums.Contains(tm.EnumValue.ToString()))
         );
 
         realResults.ShouldNotBeNull();
@@ -235,9 +233,8 @@ public sealed class CosmosQueryEquivalencyTests(IntegrationTestsFixture testFixt
             }
         );
 
-        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>(
-            "partition",
-            q => q.Select(tm => new TestModel { Name = "Projected" })
+        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>("partition", q =>
+            q.Select(tm => new TestModel { Name = "Projected" })
         );
 
         realResults.ShouldNotBeNull();
@@ -258,9 +255,8 @@ public sealed class CosmosQueryEquivalencyTests(IntegrationTestsFixture testFixt
             }
         );
 
-        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>(
-            "partition",
-            q => q.Where(tm => tm.Name != "Bobbeta Bobertson")
+        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>("partition", q =>
+            q.Where(tm => tm.Name != "Bobbeta Bobertson")
         );
 
         realResults.ShouldNotBeNull();
@@ -321,9 +317,8 @@ public sealed class CosmosQueryEquivalencyTests(IntegrationTestsFixture testFixt
             }
         );
 
-        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>(
-            "partition",
-            q => q.Where(tm => tm.Name != null && tm.Name.ToUpper() == "BOB BOBERTSON")
+        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>("partition", q =>
+            q.Where(tm => tm.Name != null && tm.Name.ToUpper() == "BOB BOBERTSON")
         );
 
         realResults.ShouldNotBeNull();
@@ -344,9 +339,8 @@ public sealed class CosmosQueryEquivalencyTests(IntegrationTestsFixture testFixt
             }
         );
 
-        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>(
-            "partition",
-            q => q.Where(tm => tm.Name != null && tm.Name.ToLower() == "bob bobertson")
+        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>("partition", q =>
+            q.Where(tm => tm.Name != null && tm.Name.ToLower() == "bob bobertson")
         );
 
         realResults.ShouldNotBeNull();
@@ -366,9 +360,8 @@ public sealed class CosmosQueryEquivalencyTests(IntegrationTestsFixture testFixt
             }
         );
 
-        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>(
-            "partition",
-            q => q.Where(tm => tm.Children != null && tm.Children.Any(c => c.Value == "bob bobertson"))
+        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>("partition", q =>
+            q.Where(tm => tm.Children != null && tm.Children.Any(c => c.Value == "bob bobertson"))
         );
 
         realResults.ShouldNotBeNull();
@@ -390,9 +383,8 @@ public sealed class CosmosQueryEquivalencyTests(IntegrationTestsFixture testFixt
         );
 
         Func<Task> action = () =>
-            _testCosmos.WhenExecutingAQuery<TestModel>(
-                "partition",
-                q => q.Where(tm => tm.Name != null && tm.Name.ToUpperInvariant() == "BOB BOBERTSON")
+            _testCosmos.WhenExecutingAQuery<TestModel>("partition", q =>
+                q.Where(tm => tm.Name != null && tm.Name.ToUpperInvariant() == "BOB BOBERTSON")
             );
 
         var exceptionAssertions = await action.ShouldThrowAsync<CosmosEquivalencyException>();
@@ -414,9 +406,8 @@ public sealed class CosmosQueryEquivalencyTests(IntegrationTestsFixture testFixt
         );
 
         Func<Task> action = () =>
-            _testCosmos.WhenExecutingAQuery<TestModel>(
-                "partition",
-                q => q.Where(tm => tm.Name != null && tm.Name.ToLowerInvariant() == "bob bobertson")
+            _testCosmos.WhenExecutingAQuery<TestModel>("partition", q =>
+                q.Where(tm => tm.Name != null && tm.Name.ToLowerInvariant() == "bob bobertson")
             );
 
         var exceptionAssertions = await action.ShouldThrowAsync<CosmosEquivalencyException>();
@@ -437,9 +428,8 @@ public sealed class CosmosQueryEquivalencyTests(IntegrationTestsFixture testFixt
             }
         );
 
-        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>(
-            "partition",
-            q => q.Where(tm => tm.Name == "bob bobertson")
+        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>("partition", q =>
+            q.Where(tm => tm.Name == "bob bobertson")
         );
 
         realResults.ShouldNotBeNull();
@@ -461,9 +451,8 @@ public sealed class CosmosQueryEquivalencyTests(IntegrationTestsFixture testFixt
             }
         );
 
-        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>(
-            "partition",
-            q => q.Where(tm => tm.Name == "Bob Bobertson")
+        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>("partition", q =>
+            q.Where(tm => tm.Name == "Bob Bobertson")
         );
 
         realResults.ShouldNotBeNull();
@@ -486,9 +475,8 @@ public sealed class CosmosQueryEquivalencyTests(IntegrationTestsFixture testFixt
             }
         );
 
-        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>(
-            "partition",
-            q => q.Where(tm => tm.Name == "Bob Bobertson")
+        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>("partition", q =>
+            q.Where(tm => tm.Name == "Bob Bobertson")
         );
 
         realResults.ShouldNotBeNull();
@@ -511,9 +499,8 @@ public sealed class CosmosQueryEquivalencyTests(IntegrationTestsFixture testFixt
             }
         );
 
-        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>(
-            "partition",
-            q => q.Where(tm => tm.Name != null && tm.Name.Equals("Bob Bobertson"))
+        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>("partition", q =>
+            q.Where(tm => tm.Name != null && tm.Name.Equals("Bob Bobertson"))
         );
 
         realResults.ShouldNotBeNull();
@@ -538,9 +525,8 @@ public sealed class CosmosQueryEquivalencyTests(IntegrationTestsFixture testFixt
             }
         );
 
-        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>(
-            "partition",
-            q => q.Where(tm => tm.Name != null && tm.Name.Equals("bob bobertson", comparisonType))
+        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>("partition", q =>
+            q.Where(tm => tm.Name != null && tm.Name.Equals("bob bobertson", comparisonType))
         );
 
         realResults.ShouldNotBeNull();
@@ -565,9 +551,8 @@ public sealed class CosmosQueryEquivalencyTests(IntegrationTestsFixture testFixt
             }
         );
 
-        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>(
-            "partition",
-            q => q.Where(tm => tm.Name != null && tm.Name.Equals("Bob Bobertson", comparisonType))
+        var (realResults, testResults) = await _testCosmos.WhenExecutingAQuery<TestModel>("partition", q =>
+            q.Where(tm => tm.Name != null && tm.Name.Equals("Bob Bobertson", comparisonType))
         );
 
         realResults.ShouldNotBeNull();
